@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- ✅ GitHub Pages / SEO -->
+  <title>Amarisoft 公司介紹｜4G/5G vRAN / Callbox / UE Simulator</title>
+  <meta name="description" content="一頁式網頁：Amarisoft 公司簡介、主要產品概覽，並提供官方產品頁連結。" />
+
+  <!-- ✅ Social share (Open Graph) -->
+  <meta property="og:title" content="Amarisoft 公司介紹｜4G/5G vRAN / Callbox / UE Simulator" />
+  <meta property="og:description" content="一頁式網頁：公司簡介、主要產品簡介，並提供官方產品頁連結。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="" />
+  <meta property="og:image" content="" />
+
+  <!-- ✅ Optional: favicon (放到 assets/ 也可) -->
+  <!-- <link rel="icon" href="assets/favicon.png" /> -->
+
+  <style>
+    :root{
+      --bg:#0b1220; --card:#111a2e; --muted:#9fb0d0; --text:#e8eeff;
+      --accent:#66d9ff; --accent2:#a7ff83; --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(102,217,255,.18), transparent 50%),
+                  radial-gradient(1000px 600px at 80% 10%, rgba(167,255,131,.12), transparent 55%),
+                  var(--bg);
+      line-height:1.6;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:1100px; margin:0 auto; padding:28px 18px 48px}
+
+    /* ✅ Top-right sticky tools */
+    .toptools{
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 999;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn{
+      appearance:none;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(17,26,46,.65);
+      color: rgba(232,238,255,.92);
+      padding:10px 12px;
+      border-radius: 12px;
+      cursor:pointer;
+      box-shadow: 0 10px 26px rgba(0,0,0,.28);
+      backdrop-filter: blur(10px);
+      font-size: .92rem;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      transition: transform .12s ease, background .12s ease;
+      user-select:none;
+    }
+    .btn:hover{background: rgba(17,26,46,.78); transform: translateY(-1px)}
+    .btn:active{transform: translateY(0px)}
+    .toast{
+      position: fixed;
+      top: 66px;
+      right: 14px;
+      z-index: 1000;
+      border:1px solid rgba(102,217,255,.25);
+      background: rgba(102,217,255,.10);
+      padding:10px 12px;
+      border-radius: 12px;
+      color: rgba(232,238,255,.96);
+      box-shadow: 0 10px 26px rgba(0,0,0,.28);
+      backdrop-filter: blur(10px);
+      font-size: .9rem;
+      display:none;
+      max-width: 340px;
+    }
+    .toast.show{display:block; animation: pop .22s ease}
+    @keyframes pop{from{transform:translateY(-6px); opacity:.1} to{transform:translateY(0); opacity:1}}
+
+    header{
+      padding:22px 18px;
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    header:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: linear-gradient(90deg, rgba(102,217,255,.20), rgba(167,255,131,.18), rgba(102,217,255,.10));
+      filter: blur(24px);
+      opacity:.7;
+      z-index:0;
+    }
+    header > *{position:relative; z-index:1}
+    .kicker{color:var(--muted); font-size:.95rem}
+    h1{margin:.2rem 0 .6rem; font-size:1.9rem}
+    .sub{max-width:900px; color:rgba(232,238,255,.86)}
+    .pillrow{display:flex; flex-wrap:wrap; gap:10px; margin-top:14px}
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(17,26,46,.55);
+      padding:6px 10px;
+      border-radius: 999px;
+      color: rgba(232,238,255,.88);
+      font-size:.9rem;
+      backdrop-filter: blur(8px);
+    }
+    section{margin-top:20px}
+    .grid{display:grid; grid-template-columns: repeat(12, 1fr); gap:14px;}
+    .card{
+      grid-column: span 12;
+      border:1px solid var(--border);
+      background: rgba(17,26,46,.58);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px 16px 14px;
+      backdrop-filter: blur(8px);
+    }
+    .card h2{margin:0 0 8px; font-size:1.25rem}
+    .card p{margin:8px 0; color: rgba(232,238,255,.86)}
+    .muted{color:var(--muted)}
+    .two{grid-column: span 12}
+    @media (min-width: 860px){ .two{grid-column: span 6} }
+
+    .hr{height:1px; background: rgba(255,255,255,.10); margin:12px 0;}
+    .small{font-size:.92rem}
+    code{background:rgba(255,255,255,.06); padding:2px 6px; border-radius:8px}
+
+    /* ✅ Hero image / logo area */
+    .hero{
+      display:flex; gap:16px; align-items:stretch; flex-wrap:wrap;
+      margin-top: 14px;
+    }
+    .brand{
+      display:flex; gap:12px; align-items:center;
+      padding:12px 12px;
+      border:1px solid rgba(255,255,255,.10);
+      border-radius: 14px;
+      background: rgba(10,16,32,.28);
+      flex: 1 1 320px;
+      min-width: 280px;
+    }
+    .logo{
+      width:64px; height:64px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      display:flex; align-items:center; justify-content:center;
+      overflow:hidden;
+    }
+    .logo img{width:100%; height:100%; object-fit:contain}
+    .brandtitle{margin:0; font-size:1.05rem}
+    .branddesc{margin:2px 0 0; color:rgba(232,238,255,.78); font-size:.92rem}
+
+    .banner{
+      flex: 2 1 420px;
+      min-height: 92px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+      background: rgba(10,16,32,.28);
+      position:relative;
+    }
+    .banner img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      opacity:.85;
+    }
+    .banner:after{
+      content:"";
+      position:absolute; inset:0;
+      background: linear-gradient(90deg, rgba(11,18,32,.65), rgba(11,18,32,.25), rgba(11,18,32,.05));
+      pointer-events:none;
+    }
+    .bannerText{
+      position:absolute;
+      left: 14px; bottom: 12px;
+      z-index:2;
+      color: rgba(232,238,255,.92);
+      font-size:.92rem;
+      max-width: 92%;
+    }
+
+    /* Products */
+    .product{
+      display:flex; flex-direction:column; gap:10px;
+      padding:14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(10,16,32,.35);
+    }
+    .product h3{margin:0; font-size:1.05rem}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:2px}
+    .tag{
+      font-size:.82rem;
+      color: rgba(232,238,255,.82);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      padding:4px 8px;
+      border-radius: 999px;
+      white-space:nowrap;
+    }
+    .cta{
+      margin-top:4px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      width:max-content;
+      padding:8px 12px;
+      border-radius: 10px;
+      border:1px solid rgba(102,217,255,.35);
+      background: rgba(102,217,255,.10);
+      color: var(--text);
+    }
+    .cta:hover{background: rgba(102,217,255,.16); text-decoration:none}
+
+    footer{
+      margin-top:20px;
+      color: rgba(232,238,255,.65);
+      font-size:.9rem;
+      text-align:center;
+    }
+
+    /* Responsive: top tools not blocking on mobile */
+    @media (max-width: 520px){
+      .toptools{left: 14px; right: 14px; justify-content:space-between}
+      .btn{padding:10px 10px}
+      .toast{left: 14px; right: 14px; max-width:none}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ✅ 固定右上角：Copy Link -->
+  <div class="toptools">
+    <button id="copyBtn" class="btn" type="button" aria-label="Copy Link">
+      🔗 Copy Link / 複製網址
+    </button>
+    <a class="btn" href="#products" style="text-decoration:none">
+      📦 Products
+    </a>
+  </div>
+
+  <!-- ✅ Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="kicker">One-page Web (HTTPS)｜Company & Products</div>
+      <h1>Amarisoft 公司介紹</h1>
+
+      <!-- ✅ Logo + banner -->
+      <div class="hero">
+        <div class="brand">
+          <div class="logo">
+            <!-- 放你的 logo: assets/amarisoft-logo.png -->
+            <img id="logoImg" src="assets/amarisoft-logo.png" alt="Amarisoft Logo" loading="lazy" />
+          </div>
+          <div>
+            <p class="brandtitle"><b>Amarisoft</b>｜Software-based 4G/5G vRAN & Test Solutions</p>
+            <p class="branddesc">
+              以軟體化基地台、核心網、UE Simulator 形成高度可控的 4G/5G 測試與部署平台。
+            </p>
+          </div>
+        </div>
+
+        <div class="banner">
+          <!-- 可選大圖：assets/hero-amarisoft.jpg -->
+          <img id="heroImg" src="assets/hero-amarisoft.jpg" alt="Amarisoft 4G/5G banner" loading="lazy" />
+          <div class="bannerText">
+            建議圖片：<code>assets/hero-amarisoft.jpg</code>（沒有也不影響顯示）
+          </div>
+        </div>
+      </div>
+
+      <p class="sub" style="
